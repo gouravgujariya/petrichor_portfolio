@@ -733,6 +733,61 @@
             .artists-grid { grid-template-columns: 1fr; }
             .hero-btns { flex-direction: column; align-items: center; }
         }
+    
+        /* Adaptive layout and accessible visual refresh */
+        :root {
+            --bg: #10121c; --bg2: #161b27; --bg3: #202737;
+            --text: #f5f0e9; --dim: #b9bdca; --purple: #c8b5e6;
+            --teal: #9dd4c0; --pink: #e9b2c2; --lavender: #afc5e4;
+            --border: rgba(220,230,245,.15);
+            --grad: linear-gradient(135deg,#c8b5e6,#9dd4c0);
+            --grad-text: linear-gradient(120deg,#e9b2c2,#c8b5e6,#afc5e4);
+        }
+        html { scroll-padding-top: 90px; }
+        body { opacity: 1; font-weight: 400; }
+        .page-loader { display: none; }
+        .reveal { opacity: 1; transform: none; }
+        nav, nav.scrolled { background: rgba(16,18,28,.94); }
+        .mobile-nav { background: #10121c; padding: 6rem 1rem 2rem; overflow-y: auto; gap: 1rem; }
+        .hero-inner, .events-layout > *, .artists-grid > *, #about-inner > * { min-width: 0; }
+        #hero { min-height: 100svh; padding: clamp(6rem,10vw,9rem) clamp(1rem,4vw,3rem) 3rem; }
+        .hero-title { font-size: clamp(3.4rem, 14vw, 10rem); }
+        .hero-quote { font-size: clamp(1.15rem,2vw,1.4rem); }
+        .hero-btns { margin-bottom: clamp(2rem,5vw,4rem); }
+        .section-wrap { max-width: 1280px; padding: clamp(3rem,7vw,6rem) clamp(1rem,4vw,3rem); }
+        .artists-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2vw,1.5rem); }
+        .a-card { padding: clamp(1.25rem,2.5vw,2.25rem); overflow-wrap: anywhere; }
+        .events-layout { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,5vw,4rem); }
+        .e-poster { max-height: 560px; object-fit: contain; background: var(--bg); }
+        .f-links { flex-wrap: wrap; justify-content: center; gap: .6rem 1.2rem; }
+        .f-links a { display: inline-flex; align-items: center; min-height: 44px; }
+        .btn-primary,.btn-ghost { text-align: center; max-width: 100%; }
+        @media (min-width: 901px) { .e-info { position: sticky; top: 110px; } }
+        @media (max-width: 1050px) and (min-width: 701px) {
+            .artists-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 900px) {
+            .events-layout { grid-template-columns: minmax(0,1fr); }
+            #about-inner { gap: 2rem; }
+            #about-inner .about-card-wrap { order: 0; }
+        }
+        @media (max-width: 700px) {
+            .artists-grid { grid-template-columns: minmax(0,1fr); }
+            nav, nav.scrolled { padding: .65rem 1rem; }
+            .hero-pill { font-size: .65rem; letter-spacing: .08em; margin-bottom: 1.5rem; }
+            .hero-tagline { letter-spacing: .25em; }
+            .hero-quote { margin-bottom: 1.5rem; }
+            .hero-btns, .join-btns { flex-direction: column; align-items: stretch; width: 100%; }
+            .hero-stats { gap: 1.1rem; flex-wrap: nowrap; }
+            .h-stat-num { font-size: 2rem; }
+            .h-stat-lbl { letter-spacing: .1em; font-size: .62rem; }
+            .about-card, #join-inner { padding: 2rem 1rem; }
+            .s-title { font-size: clamp(2rem,8vw,3rem); }
+            .back-to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+            .hero-orb { filter: blur(45px); }
+            body::after { display: none; }
+        }
+        @media (pointer: coarse) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: .7rem 1rem; } .marquee-track .m-item:nth-child(n+11) { display: none; } }
     </style>
 </head>
 <body>
@@ -795,12 +850,12 @@
 
         <div class="hero-btns">
             <a href="#join" class="btn-primary">Join the Community</a>
-            <a href="#events" class="btn-ghost">Upcoming Events</a>
+            <a href="#events" class="btn-ghost">Explore Events</a>
         </div>
 
         <div class="hero-stats">
             <div class="h-stat">
-                <div class="h-stat-num" data-count="42" data-suffix="+">0+</div>
+                <div class="h-stat-num" data-count="42" data-suffix="+">42+</div>
                 <div class="h-stat-lbl">Members</div>
             </div>
             <div class="h-stat">
@@ -997,7 +1052,7 @@
         </div>
 
         <!-- You? -->
-        <a href="https://docs.google.com/forms/d/1D5NPg6yv6AOxZveiXwSXF6MkU6VkMBzgOqY5f531_n8/viewform?edit_requested=true" target="_blank" rel="noopener" class="a-card dashed reveal reveal-d3" aria-label="Apply to join Petrichor — fill the artist form">
+        <a href="https://docs.google.com/forms/d/1D5NPg6yv6AOxZveiXwSXF6MkU6VkMBzgOqY5f531_n8/viewform?edit_requested=true" target="_blank" rel="noopener" class="a-card dashed reveal reveal-d3" aria-label="Apply to join Petrichor — fill the form">
             <div class="a-avatar ghost">+</div>
             <h3 class="a-name" style="color:var(--dim);">Your Name Here</h3>
             <p class="a-handle">Your Stage Awaits</p>
@@ -1049,12 +1104,12 @@
             <div class="e-card reveal">
                 <img src="assets/openmic-sep27.jpeg" alt="Open Mic — Live Music, Jamming &amp; More. 27 Sep, Sunday, 6-9 PM at Villa De OMR, Chennai" class="e-poster" width="1122" height="1402" loading="lazy">
                 <div class="e-card-head">
-                    <div class="e-type" style="color:var(--gold);">Upcoming · OH OverHere × Petrichor</div>
+                    <div class="e-type" style="color:var(--gold);">Past event · OH OverHere × Petrichor</div>
                     <h3 class="e-name">Open Mic — Live Music, Jamming &amp; More</h3>
                 </div>
                 <div class="e-card-body">
                     <p class="e-desc">
-                        <strong>27 Sep, Sunday · 6 PM – 9 PM</strong><br>
+                        <strong>27 Sep 2026, Sunday · 6 PM – 9 PM</strong><br>
                         Villa De OMR, Chennai
                     </p>
                     <div class="chips" style="margin-bottom:1.4rem;">
@@ -1066,7 +1121,7 @@
                         <span class="chip">🎨 Face Painting</span>
                         <span class="chip">🦋 Temporary Tattoos</span>
                     </div>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSesY0q2B5pdHBiJcJZC-kpIaRtY7ZcG7IgsFn2G2rMRE8bf1g/viewform" target="_blank" rel="noopener" class="btn-primary">Book Your Spot ✦</a>
+                    <a href="#join" class="btn-ghost">Get updates for future events</a>
                 </div>
             </div>
 
@@ -1134,7 +1189,7 @@
         </details>
         <details class="faq-item reveal reveal-d2">
             <summary>Is there a cost to join or perform?</summary>
-            <p class="faq-a">Joining the community and applying to perform is free. Just fill out the artist form and we'll reach out with the details.</p>
+            <p class="faq-a">Joining the community and applying to perform is free. Just fill out the form and we'll reach out with the details.</p>
         </details>
         <details class="faq-item reveal reveal-d3">
             <summary>What kinds of acts can I bring?</summary>
@@ -1151,12 +1206,12 @@
         <div class="s-label" style="justify-content:center;margin-bottom:1.5rem;">Get Involved</div>
         <h2 class="s-title">Ready to find your <em>community?</em></h2>
         <p class="join-sub">
-            "If you're someone with passion, creativity, and a story to tell —
+            "Whether you create, perform, listen, or simply want to belong —
             we'd love to know you better." 🌧️✨
         </p>
         <div class="join-btns">
             <a href="https://docs.google.com/forms/d/1D5NPg6yv6AOxZveiXwSXF6MkU6VkMBzgOqY5f531_n8/viewform?edit_requested=true" target="_blank" rel="noopener" class="btn-primary btn-teal">
-                Fill the Artist Form ✦
+                Fill the Form ✦
             </a>
             <a href="https://www.instagram.com/petrichor.live" target="_blank" rel="noopener" class="btn-ghost">
                 Follow @petrichor.live
@@ -1174,7 +1229,7 @@
     <a href="#hero" class="f-logo">Petrichor</a>
     <p class="f-tagline">Breaking silence on mental health, one stage at a time. 🌧️✨</p>
     <div class="f-links">
-        <a href="https://docs.google.com/forms/d/1D5NPg6yv6AOxZveiXwSXF6MkU6VkMBzgOqY5f531_n8/viewform?edit_requested=true" target="_blank" rel="noopener">Join Form</a>
+        <a href="https://docs.google.com/forms/d/1D5NPg6yv6AOxZveiXwSXF6MkU6VkMBzgOqY5f531_n8/viewform?edit_requested=true" target="_blank" rel="noopener">Form</a>
         <a href="https://www.instagram.com/petrichor.live" target="_blank" rel="noopener">Instagram</a>
         <a href="#about">About</a>
         <a href="#artists">Artists</a>
@@ -1188,15 +1243,7 @@
 
 <script>
 // ─── EVENT POSTER (from admin config) ────────────────────
-fetch('/api/config')
-    .then(r => r.ok ? r.json() : null)
-    .then(config => {
-        if (config?.eventPoster) {
-            const poster = document.getElementById('eventPoster');
-            if (poster) poster.src = config.eventPoster;
-        }
-    })
-    .catch(() => {});
+// GitHub Pages uses the bundled event poster; no server API required.
 
 // ─── PAGE LOAD ───────────────────────────────────────────
 window.addEventListener('load', () => {
@@ -1215,14 +1262,14 @@ const ctx = canvas.getContext('2d');
 
 function resize() {
     canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    canvas.height = document.getElementById("hero").clientHeight;
 }
 resize();
 window.addEventListener('resize', resize);
 
 const colors = ['rgba(200,160,224,', 'rgba(244,168,192,', 'rgba(168,190,244,'];
 
-const drops = Array.from({ length: 140 }, () => ({
+const drops = Array.from({ length: window.matchMedia("(pointer: coarse)").matches ? 36 : 100 }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     len: Math.random() * 22 + 7,
@@ -1308,7 +1355,7 @@ document.querySelectorAll('[data-count]').forEach(el => {
 });
 
 // ─── HERO ORB PARALLAX ───────────────────────────────────
-if (!prefersReducedMotion) {
+if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     const heroOrbsLayer = document.getElementById('heroOrbsLayer');
     document.getElementById('hero').addEventListener('mousemove', (e) => {
         const x = e.clientX / window.innerWidth - 0.5;
@@ -1335,6 +1382,7 @@ function setMobileNav(open) {
 }
 
 hamburger.addEventListener('click', () => setMobileNav(!mobileNav.classList.contains('open')));
+window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMobileNav(false); });
 
 mobileNav.querySelectorAll('.m-nav-link').forEach(link => {
     link.addEventListener('click', () => setMobileNav(false));
@@ -1348,7 +1396,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ─── SPARKLE TRAIL ──────────────────────────────────────
-if (!prefersReducedMotion) {
+if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
 const sparkleChars = ['✦', '✧', '⋆', '·', '✺', '⁺'];
 const sparkleColors = ['#f4a8c0','#c8a0e0','#a8bef4','#f0cc78'];
 let lastSparkle = 0;
